@@ -16,7 +16,7 @@ button.primary { background: var(--accent); color: #fff; border: 0; }
 .item > span:first-child { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .item button, .entry button { flex: none; min-width: 2.5rem; padding: 6px 10px; }
 .card { background: #fff; border: 1px solid #efe4d3; border-radius: 12px; padding: 14px; }
-.big { font-size: 32px; font-weight: 700; }
+.big { font-size: 28px; line-height: 1.1; font-weight: 700; }
 .pos { color: #4d8a24; } .neg { color: #c8402f; }
 .muted { color: #8a766a; font-size: 13px; }
 .error { background: #fde7e5; color: #b3261e; margin: 0; padding: 8px 12px; }
@@ -51,8 +51,8 @@ button.primary { background: var(--accent); color: #fff; border: 0; }
 .picked-row.total { border-top: 1px solid #e6d9c6; margin-top: 4px; padding-top: 4px; font-weight: 600; }
 .date-head { margin: 12px 0 4px; font-size: 14px; color: var(--accent); }
 .entry.editing { outline: 2px solid var(--accent); }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.stat { background: #fff; border: 1px solid #efe4d3; border-radius: 12px; padding: 10px 12px; min-width: 0; }
-.stat.wide { grid-column: 1 / -1; }
-.stat .muted { font-size: 12px; }
-.stat-value { font-size: 18px; font-weight: 700; margin: 2px 0; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.stats > :only-child { grid-column: 1 / -1; }
+.stat { background: #fbf6ee; border-radius: 8px; padding: 6px 8px; min-width: 0; }
+.stat .muted { font-size: 11px; line-height: 1.3; }
+.stat-value { font-size: 16px; font-weight: 700; }

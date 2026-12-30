@@ -70,24 +70,23 @@ export function Dashboard({ data }: { data: Data }) {
       <div className="card">
         <div className="big">{money(now.value, cur)}</div>
         <div className="muted">Total value{now.date && ` · as of ${now.date}`}</div>
-      </div>
-      <div className="stats">
-        {months > 0 && (
-          <>
-            <Stat label={`Saved · ${months} mo`} value={period.saved} cur={cur} sub={`${money(period.saved / perMonthDivisor, cur)} / month`} />
-            <Stat label={`Returns · ${months} mo`} value={period.returns} cur={cur} sub={pct(period.returns, periodBase).trim().slice(1, -1)} />
-          </>
-        )}
-        {months > 0 && (
-          <Stat
-            wide
-            label={`Total change · ${months} mo`}
-            value={period.change}
-            cur={cur}
-            sub={`saved + returns${Math.abs(period.fx) >= 0.5 ? ` + exchange rates ${money(period.fx, cur)}` : ""}`}
-          />
-        )}
-        <Stat wide label="Returns · all time" value={overall.returns} cur={cur} sub={pct(overall.returns, now.invested).trim().slice(1, -1)} />
+        <div className="stats">
+          {months > 0 && (
+            <>
+              <Stat label={`Saved · ${months} mo`} value={period.saved} cur={cur} sub={`${money(period.saved / perMonthDivisor, cur)} / month`} />
+              <Stat label={`Returns · ${months} mo`} value={period.returns} cur={cur} sub={pct(period.returns, periodBase).trim().slice(1, -1)} />
+            </>
+          )}
+          {months > 0 && (
+            <Stat
+              label={`Total change · ${months} mo`}
+              value={period.change}
+              cur={cur}
+              sub={`saved + returns${Math.abs(period.fx) >= 0.5 ? ` + exchange rates ${money(period.fx, cur)}` : ""}`}
+            />
+          )}
+          <Stat label="Returns · all time" value={overall.returns} cur={cur} sub={pct(overall.returns, now.invested).trim().slice(1, -1)} />
+        </div>
       </div>
       <div className="card">
         <StackedChart
