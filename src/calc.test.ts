@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { current, emptyData, gainSince, layers, rateAt, resolveEntry, series } from "./calc";
+import { current, emptyData, breakdown, layers, rateAt, resolveEntry, series } from "./calc";
 import type { Data } from "./types";
 
 const data: Data = {
@@ -77,15 +77,43 @@ describe("from filter", () => {
   });
 });
 
-describe("gainSince", () => {
-  it("is the total gain without a period", () => {
-    expect(gainSince(data)).toBe(30);
+describe("breakdown", () => {
+  const eur: Data = {
+    ...emptyData(),
+    accounts: [{ id: "a", bank: "B", kind: "fund", name: "F", currency: "EUR", share: 1 }],
+    entries: [
+      { id: "1", accountId: "a", date: "2026-01-31", invested: 100, value: 100 },
+      { id: "2", accountId: "a", date: "2026-02-28", invested: 150, value: 180 },
+      { id: "3", accountId: "a", date: "2026-03-31", invested: 150, value: 200 },
+    ],
+  };
+
+  it("splits change into saved and returns", () => {
+    expect(breakdown(eur)).toMatchObject({ saved: 150, returns: 50, fx: 0, change: 200, startValue: 0 });
+    expect(breakdown(eur, { from: "2026-02-28" })).toMatchObject({ saved: 0, returns: 20, change: 20, startValue: 180 });
   });
-  it("is the change in gain since the period start", () => {
-    expect(gainSince(data, { from: "2026-01-15" })).toBe(30);
-    expect(gainSince(data, { from: "2026-02-01" })).toBe(0);
+
+  it("counts a full closure as a withdrawal, not lost returns", () => {
+    const closed: Data = { ...eur, entries: [...eur.entries, { id: "4", accountId: "a", date: "2026-04-30", invested: 0, value: 0 }] };
+    expect(breakdown(closed, { from: "2026-03-31" })).toMatchObject({ saved: -200, returns: 0, change: -200 });
   });
-  it("counts the whole gain when data starts inside the period", () => {
-    expect(gainSince(data, { from: "2025-01-01" })).toBe(30);
+
+  it("separates exchange-rate effects and always adds up to the change in value", () => {
+    const usd: Data = {
+      ...emptyData(),
+      rates: { EUR: 1, USD: 0.9 },
+      rateHistory: { USD: { "2026-01-31": 0.8, "2026-02-28": 0.9 } },
+      accounts: [{ id: "u", bank: "W", kind: "account", name: "USD", currency: "USD", share: 0.5 }],
+      entries: [
+        { id: "1", accountId: "u", date: "2026-01-31", invested: 100, value: 100 },
+        { id: "2", accountId: "u", date: "2026-02-28", invested: 100, value: 120 },
+      ],
+    };
+    const b = breakdown(usd, { from: "2026-01-31" });
+    const [first, last] = series(usd);
+    expect(b.fx).toBeCloseTo(50 * 0.1);
+    expect(b.saved).toBeCloseTo(0);
+    expect(b.returns).toBeCloseTo(10 * 0.9);
+    expect(b.change).toBeCloseTo(last.value - first.value);
   });
 });

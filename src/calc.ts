@@ -44,11 +44,17 @@ function sortedEntries(data: Data, accounts: Account[]): Map<string, Entry[]> {
   return byAccount;
 }
 
-/** Account's invested/value in base currency (after share) from its latest entry up to `date`. */
-function snapshot(data: Data, account: Account, entries: Entry[], date: string) {
+/** Account's invested/value in its own currency (after share) from its latest entry up to `date`. */
+function localSnapshot(account: Account, entries: Entry[], date: string) {
   const latest = entries.filter((e) => e.date <= date).at(-1);
-  const factor = account.share * rateAt(data, account.currency, date);
-  return { invested: (latest?.invested ?? 0) * factor, value: (latest?.value ?? 0) * factor };
+  return { invested: (latest?.invested ?? 0) * account.share, value: (latest?.value ?? 0) * account.share };
+}
+
+/** Same as `localSnapshot`, converted to the base currency at the rate of `date`. */
+function snapshot(data: Data, account: Account, entries: Entry[], date: string) {
+  const local = localSnapshot(account, entries, date);
+  const rate = rateAt(data, account.currency, date);
+  return { invested: local.invested * rate, value: local.value * rate };
 }
 
 function entryDates(byAccount: Map<string, Entry[]>, from?: string): string[] {
@@ -93,11 +99,48 @@ export function current(data: Data, filter: Filter = {}): Point {
 
 export const gain = (p: Point) => p.value - p.invested;
 
-/** Change in gain between `filter.from` and the latest date; the whole gain when there is no `from`. */
-export function gainSince(data: Data, filter: Filter = {}): number {
-  const all = series(data, { ...filter, from: undefined });
-  const now = all.at(-1);
-  if (!now) return 0;
-  const before = filter.from ? all.filter((p) => p.date <= filter.from!).at(-1) : undefined;
-  return gain(now) - (before ? gain(before) : 0);
+export interface Breakdown {
+  /** Net money added (negative when withdrawn), base currency. */
+  saved: number;
+  /** Change in investment gains, base currency. */
+  returns: number;
+  /** Effect of exchange-rate moves on balances held in other currencies. */
+  fx: number;
+  /** saved + returns + fx: the change in total value over the period. */
+  change: number;
+  /** Total value at the start of the period. */
+  startValue: number;
+}
+
+/**
+ * Splits the change in total value since `filter.from` (or since the beginning) into money saved,
+ * investment returns and exchange-rate effect. Works step by step in each account's own currency;
+ * an account that drops to 0/0 counts as a withdrawal of its value, not as a loss of returns.
+ */
+export function breakdown(data: Data, filter: Filter = {}): Breakdown {
+  const accounts = filterAccounts(data, filter);
+  const byAccount = sortedEntries(data, accounts);
+  const dates = entryDates(byAccount);
+  const start = filter.from ? dates.filter((d) => d <= filter.from!).length - 1 : -1;
+  const result = { saved: 0, returns: 0, fx: 0, change: 0, startValue: 0 };
+
+  for (const account of accounts) {
+    const entries = byAccount.get(account.id)!;
+    let prev = start >= 0 ? localSnapshot(account, entries, dates[start]) : { invested: 0, value: 0 };
+    let prevRate = start >= 0 ? rateAt(data, account.currency, dates[start]) : undefined;
+    result.startValue += prev.value * (prevRate ?? 0);
+
+    for (const date of dates.slice(start + 1)) {
+      const cur = localSnapshot(account, entries, date);
+      const rate = rateAt(data, account.currency, date);
+      const closed = cur.invested === 0 && cur.value === 0 && (prev.invested !== 0 || prev.value !== 0);
+      result.saved += closed ? -prev.value * rate : (cur.invested - prev.invested) * rate;
+      result.returns += closed ? 0 : (cur.value - cur.invested - (prev.value - prev.invested)) * rate;
+      result.fx += prev.value * (rate - (prevRate ?? rate));
+      prev = cur;
+      prevRate = rate;
+    }
+  }
+  result.change = result.saved + result.returns + result.fx;
+  return result;
 }

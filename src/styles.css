@@ -51,3 +51,8 @@ button.primary { background: var(--accent); color: #fff; border: 0; }
 .picked-row.total { border-top: 1px solid #e6d9c6; margin-top: 4px; padding-top: 4px; font-weight: 600; }
 .date-head { margin: 12px 0 4px; font-size: 14px; color: var(--accent); }
 .entry.editing { outline: 2px solid var(--accent); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat { background: #fff; border: 1px solid #efe4d3; border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.stat.wide { grid-column: 1 / -1; }
+.stat .muted { font-size: 12px; }
+.stat-value { font-size: 18px; font-weight: 700; margin: 2px 0; }
