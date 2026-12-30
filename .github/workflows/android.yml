@@ -33,6 +33,7 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/formiga.jks"
           export KEYSTORE_FILE="$RUNNER_TEMP/formiga.jks"
+          keytool -list -keystore "$KEYSTORE_FILE" -storepass "$KEYSTORE_PASSWORD" | grep -E "Keystore type|PrivateKeyEntry"
           export VERSION_NAME="${GITHUB_REF_NAME#v}"
           ./gradlew assembleRelease
       - run: mv android/app/build/outputs/apk/release/app-release.apk formiga.apk
