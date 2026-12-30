@@ -3,12 +3,9 @@ import { resolveEntry } from "../calc";
 import { money, today, uid } from "../format";
 import type { Data } from "../types";
 
-const MODES = {
-  "invested+value": ["invested", "value"],
-  "invested+gain": ["invested", "gain"],
-  "value+gain": ["value", "gain"],
-} as const;
-type Mode = keyof typeof MODES;
+const FIELDS = ["invested", "value", "gain"] as const;
+type Field = (typeof FIELDS)[number];
+const LABELS: Record<Field, string> = { invested: "Invested", value: "Current value", gain: "Gain / loss" };
 
 interface Props {
   data: Data;
@@ -18,24 +15,49 @@ interface Props {
 export function LogEntry({ data, update }: Props) {
   const [accountId, setAccountId] = useState(data.accounts[0]?.id ?? "");
   const [date, setDate] = useState(today());
-  const [mode, setMode] = useState<Mode>("invested+value");
-  const [first, setFirst] = useState("");
-  const [second, setSecond] = useState("");
+  const [text, setText] = useState<Record<Field, string>>({ invested: "", value: "", gain: "" });
+  // The two most recently edited fields are the inputs; the remaining one is derived.
+  const [edited, setEdited] = useState<Field[]>([]);
+  const [confirmGainZero, setConfirmGainZero] = useState(false);
 
   const account = data.accounts.find((a) => a.id === accountId);
   const history = data.entries
     .filter((e) => e.accountId === accountId)
     .sort((a, b) => b.date.localeCompare(a.date));
-  const [nameA, nameB] = MODES[mode];
 
   if (!data.accounts.length) return <p className="pad">Add an account first.</p>;
 
-  const submit = () => {
-    if (first === "" || second === "") return;
-    const { invested, value } = resolveEntry({ [nameA]: Number(first), [nameB]: Number(second) });
+  const num = (f: Field) => Number(text[f]);
+  const derived = edited.length === 2 ? FIELDS.find((f) => !edited.includes(f)) : undefined;
+  const resolved = edited.length === 2 ? resolveEntry(Object.fromEntries(edited.map((f) => [f, num(f)]))) : undefined;
+  const shown = (f: Field) =>
+    f === derived && resolved ? String(Math.round((f === "gain" ? resolved.value - resolved.invested : resolved[f]) * 100) / 100) : text[f];
+  const onlyValue = edited.length === 1 && edited[0] === "value";
+
+  const change = (f: Field, v: string) => {
+    setConfirmGainZero(false);
+    setText({ ...text, [f]: v });
+    if (v === "") return setEdited(edited.filter((x) => x !== f));
+    setEdited([...edited.filter((x) => x !== f), f].slice(-2));
+  };
+
+  const reset = () => {
+    setText({ invested: "", value: "", gain: "" });
+    setEdited([]);
+    setConfirmGainZero(false);
+  };
+
+  const add = (invested: number, value: number) => {
     update({ ...data, entries: [...data.entries, { id: uid(), accountId, date, invested, value }] });
-    setFirst("");
-    setSecond("");
+    reset();
+  };
+
+  const submit = () => {
+    if (resolved) return add(resolved.invested, resolved.value);
+    if (onlyValue) {
+      if (!confirmGainZero) return setConfirmGainZero(true);
+      add(num("value"), num("value"));
+    }
   };
 
   return (
@@ -44,13 +66,27 @@ export function LogEntry({ data, update }: Props) {
         {data.accounts.map((a) => <option key={a.id} value={a.id}>{a.bank} · {a.name} ({a.currency})</option>)}
       </select>
       <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-      <select value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-        {Object.keys(MODES).map((m) => <option key={m}>{m}</option>)}
-      </select>
-      <input type="number" inputMode="decimal" placeholder={nameA} value={first} onChange={(e) => setFirst(e.target.value)} />
-      <input type="number" inputMode="decimal" placeholder={nameB} value={second} onChange={(e) => setSecond(e.target.value)} />
-      <button className="primary" onClick={submit}>Save entry</button>
-      <p className="muted">Invested = total put in so far. Amounts in {account?.currency}.</p>
+      <div className="tabs">
+        {FIELDS.map((f) => (
+          <label key={f} className="muted">
+            {LABELS[f]}
+            <input
+              type="number"
+              inputMode="decimal"
+              className={f === derived ? "derived" : ""}
+              value={shown(f)}
+              onChange={(e) => change(f, e.target.value)}
+            />
+          </label>
+        ))}
+      </div>
+      <p className="muted">Fill in any two; the third is calculated. Amounts in {account?.currency}.</p>
+      {confirmGainZero && (
+        <p className="warn">Only current value entered: gain will be assumed 0 (invested = current value). Press Save again to confirm.</p>
+      )}
+      <button className="primary" disabled={!resolved && !onlyValue} onClick={submit}>
+        {confirmGainZero ? "Confirm and save" : "Save entry"}
+      </button>
 
       <h3>History</h3>
       {history.map((e) => (

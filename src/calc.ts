@@ -1,4 +1,4 @@
-import type { Data, Entry, Filter, Point } from "./types";
+import type { Account, Data, Entry, Filter, Layer, Point } from "./types";
 
 export const emptyData = (): Data => ({
   version: 1,
@@ -30,27 +30,52 @@ export function filterAccounts(data: Data, filter: Filter) {
   );
 }
 
+function sortedEntries(data: Data, accounts: Account[]): Map<string, Entry[]> {
+  const byAccount = new Map<string, Entry[]>(accounts.map((a) => [a.id, []]));
+  for (const e of data.entries) byAccount.get(e.accountId)?.push(e);
+  for (const list of byAccount.values()) list.sort((x, y) => x.date.localeCompare(y.date));
+  return byAccount;
+}
+
+/** Account's invested/value in base currency (after share) from its latest entry up to `date`. */
+function snapshot(data: Data, account: Account, entries: Entry[], date: string) {
+  const latest = entries.filter((e) => e.date <= date).at(-1);
+  const factor = account.share * (data.rates[account.currency] ?? 1);
+  return { invested: (latest?.invested ?? 0) * factor, value: (latest?.value ?? 0) * factor };
+}
+
+function entryDates(byAccount: Map<string, Entry[]>): string[] {
+  return [...new Set([...byAccount.values()].flat().map((e) => e.date))].sort();
+}
+
 /** Totals in base currency, one point per entry date, using each account's latest entry up to that date. */
 export function series(data: Data, filter: Filter = {}): Point[] {
   const accounts = filterAccounts(data, filter);
-  const byAccount = new Map<string, Entry[]>();
-  for (const a of accounts) byAccount.set(a.id, []);
-  for (const e of data.entries) byAccount.get(e.accountId)?.push(e);
-  for (const list of byAccount.values()) list.sort((x, y) => x.date.localeCompare(y.date));
-
-  const dates = [...new Set([...byAccount.values()].flat().map((e) => e.date))].sort();
-  return dates.map((date) => {
+  const byAccount = sortedEntries(data, accounts);
+  return entryDates(byAccount).map((date) => {
     let invested = 0;
     let value = 0;
     for (const a of accounts) {
-      const latest = byAccount.get(a.id)!.filter((e) => e.date <= date).at(-1);
-      if (!latest) continue;
-      const factor = a.share * (data.rates[a.currency] ?? 1);
-      invested += latest.invested * factor;
-      value += latest.value * factor;
+      const s = snapshot(data, a, byAccount.get(a.id)!, date);
+      invested += s.invested;
+      value += s.value;
     }
     return { date, invested, value };
   });
+}
+
+/** Per-account values in base currency over the entry dates. */
+export function layers(data: Data, filter: Filter = {}): { dates: string[]; layers: Layer[] } {
+  const accounts = filterAccounts(data, filter);
+  const byAccount = sortedEntries(data, accounts);
+  const dates = entryDates(byAccount);
+  return {
+    dates,
+    layers: accounts.map((account) => ({
+      account,
+      values: dates.map((d) => snapshot(data, account, byAccount.get(account.id)!, d).value),
+    })),
+  };
 }
 
 /** Latest point of the series, or zeros when there is no data. */

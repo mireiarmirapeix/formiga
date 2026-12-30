@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { uid } from "../format";
-import type { Data } from "../types";
+import type { AccountKind, Data } from "../types";
 
 interface Props {
   data: Data;
@@ -9,6 +9,7 @@ interface Props {
 
 export function Accounts({ data, update }: Props) {
   const [bank, setBank] = useState("");
+  const [kind, setKind] = useState<AccountKind>("account");
   const [name, setName] = useState("");
   const [currency, setCurrency] = useState(data.baseCurrency);
   const [joint, setJoint] = useState(false);
@@ -19,7 +20,7 @@ export function Accounts({ data, update }: Props) {
     update({
       ...data,
       rates: { ...data.rates, [code]: data.rates[code] ?? 1 },
-      accounts: [...data.accounts, { id: uid(), bank: bank.trim(), name: name.trim(), currency: code, share: joint ? 0.5 : 1 }],
+      accounts: [...data.accounts, { id: uid(), bank: bank.trim(), kind, name: name.trim(), currency: code, share: joint ? 0.5 : 1 }],
     });
     setName("");
   };
@@ -37,7 +38,15 @@ export function Accounts({ data, update }: Props) {
     <section>
       <input placeholder="Bank" value={bank} onChange={(e) => setBank(e.target.value)} list="banks" />
       <datalist id="banks">{[...new Set(data.accounts.map((a) => a.bank))].map((b) => <option key={b} value={b} />)}</datalist>
-      <input placeholder="Account or fund" value={name} onChange={(e) => setName(e.target.value)} />
+      <select value={kind} onChange={(e) => setKind(e.target.value as AccountKind)}>
+        <option value="account">Account</option>
+        <option value="fund">Fund</option>
+      </select>
+      <input
+        placeholder={kind === "fund" ? "Fund name (e.g. MSCI 100)" : "Account name"}
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
       <input placeholder="Currency (EUR)" value={currency} onChange={(e) => setCurrency(e.target.value)} maxLength={3} />
       <label><input type="checkbox" checked={joint} onChange={(e) => setJoint(e.target.checked)} /> Joint account (counts 50%)</label>
       <button className="primary" onClick={add}>Add account</button>
@@ -45,7 +54,7 @@ export function Accounts({ data, update }: Props) {
       <h3>Accounts</h3>
       {data.accounts.map((a) => (
         <div key={a.id} className="row item">
-          <span>{a.bank} · {a.name}</span>
+          <span>{a.bank} · {a.kind === "fund" ? "Fund" : "Account"} · {a.name}</span>
           <span className="muted">{a.currency}{a.share < 1 && " · joint"}</span>
           <button onClick={() => remove(a.id)}>✕</button>
         </div>

@@ -1,6 +1,9 @@
+export type AccountKind = "account" | "fund";
+
 export interface Account {
   id: string;
   bank: string;
+  kind: AccountKind;
   name: string;
   currency: string;
   /** Fraction of the account that counts as mine (1, or 0.5 for joint). */
@@ -36,4 +39,10 @@ export interface Point {
   date: string;
   invested: number;
   value: number;
+}
+
+export interface Layer {
+  account: Account;
+  /** Base-currency value per date, aligned with `dates`. */
+  values: number[];
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { current, filterAccounts, gain, series } from "../calc";
-import { LineChart } from "../components/LineChart";
+import { current, gain, layers, series } from "../calc";
+import { StackedChart } from "../components/StackedChart";
 import { money } from "../format";
 import type { Data, Filter } from "../types";
 
@@ -11,6 +11,7 @@ export function Dashboard({ data }: { data: Data }) {
   const now = current(data, filter);
   const g = gain(now);
   const cur = data.baseCurrency;
+  const stacked = layers(data, filter);
 
   if (!data.accounts.length) return <p className="pad">Add an account in the Accounts tab to get started.</p>;
 
@@ -25,7 +26,7 @@ export function Dashboard({ data }: { data: Data }) {
           value={filter.accountId ?? ""}
           onChange={(e) => setFilter({ ...filter, accountId: e.target.value || undefined })}
         >
-          <option value="">All accounts</option>
+          <option value="">All accounts / funds</option>
           {accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
         </select>
       </div>
@@ -37,8 +38,15 @@ export function Dashboard({ data }: { data: Data }) {
         </div>
         <div className="muted">Invested {money(now.invested, cur)}{now.date && ` · as of ${now.date}`}</div>
       </div>
-      <div className="card"><LineChart points={series(data, filter)} /></div>
-      <p className="muted">Joint accounts count at their share. {filterAccounts(data, filter).length} account(s) shown.</p>
+      <div className="card">
+        <StackedChart
+          dates={stacked.dates}
+          layers={stacked.layers}
+          allAccountIds={data.accounts.map((a) => a.id)}
+          invested={series(data, filter)}
+        />
+      </div>
+      <p className="muted">Joint accounts count at their share.</p>
     </section>
   );
 }

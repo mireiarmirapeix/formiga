@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { current, emptyData, resolveEntry, series } from "./calc";
+import { current, emptyData, layers, resolveEntry, series } from "./calc";
 import type { Data } from "./types";
 
 const data: Data = {
   ...emptyData(),
   rates: { EUR: 1, USD: 0.5 },
   accounts: [
-    { id: "a", bank: "B1", name: "Fund", currency: "EUR", share: 1 },
-    { id: "b", bank: "B2", name: "Joint", currency: "USD", share: 0.5 },
+    { id: "a", bank: "B1", kind: "fund", name: "Fund", currency: "EUR", share: 1 },
+    { id: "b", bank: "B2", kind: "account", name: "Joint", currency: "USD", share: 0.5 },
   ],
   entries: [
     { id: "1", accountId: "a", date: "2026-01-01", invested: 100, value: 100 },
@@ -38,5 +38,13 @@ describe("series", () => {
   it("filters by account and bank", () => {
     expect(current(data, { accountId: "b" })).toMatchObject({ invested: 50, value: 50 });
     expect(current(data, { bank: "B1" })).toMatchObject({ invested: 150, value: 180 });
+  });
+});
+
+describe("layers", () => {
+  it("gives each account's base-currency value per date", () => {
+    const result = layers(data);
+    expect(result.dates).toEqual(["2026-01-01", "2026-02-01"]);
+    expect(result.layers.map((l) => l.values)).toEqual([[100, 180], [50, 50]]);
   });
 });
