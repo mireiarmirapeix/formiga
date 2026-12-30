@@ -43,6 +43,8 @@ export function Dashboard({ data }: { data: Data }) {
   const spanMonths = history.length
     ? Math.max(1, Math.round((Date.parse(history.at(-1)!.date) - Date.parse(history[0].date)) / (30.44 * 864e5)))
     : 1;
+  const previousDate = history.at(-2)?.date;
+  const lastLog = previousDate ? breakdown(data, { ...effective, from: previousDate }) : undefined;
   const perMonthDivisor = months ? Math.min(months, spanMonths) : spanMonths;
   const periodBase = period.startValue + Math.max(period.saved, 0);
   const pct = (n: number, base: number) => (base > 0 ? ` (${n >= 0 ? "+" : ""}${((n / base) * 100).toFixed(1)}%)` : "");
@@ -71,6 +73,17 @@ export function Dashboard({ data }: { data: Data }) {
         <div className="big">{money(now.value, cur)}</div>
         <div className="muted">Total value{now.date && ` · as of ${now.date}`}</div>
         <div className="stats">
+          {lastLog && (
+            <>
+              <Stat label="Saved · last log" value={lastLog.saved} cur={cur} sub={`since ${previousDate}`} />
+              <Stat
+                label="Change · last log"
+                value={lastLog.change}
+                cur={cur}
+                sub={`saved + returns${Math.abs(lastLog.fx) >= 0.5 ? ` + exchange rates ${money(lastLog.fx, cur)}` : ""}`}
+              />
+            </>
+          )}
           {months > 0 && (
             <>
               <Stat label={`Saved · ${months} mo`} value={period.saved} cur={cur} sub={`${money(period.saved / perMonthDivisor, cur)} / month`} />
