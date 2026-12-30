@@ -1,4 +1,4 @@
-import type { AccountKind } from "./types";
+import type { Account, AccountKind } from "./types";
 
 export const KIND_LABELS: Record<AccountKind, string> = {
   account: "Account",
@@ -19,3 +19,5 @@ export const monthsAgo = (months: number) => {
   d.setMonth(d.getMonth() - months);
   return d.toISOString().slice(0, 10);
 };
+
+export const accountLabel = (a: Account) => `${a.bank} · ${a.name}`;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { money } from "../format";
+import { accountLabel, money } from "../format";
 import type { Layer, Point } from "../types";
 
 const W = 320;
@@ -85,7 +85,7 @@ export function StackedChart({ dates, layers: allLayers, allAccountIds, invested
           <strong>{dates[selected]}</strong>
           {layers.filter((l) => l.values[selected] !== 0).map((l) => (
             <div key={l.account.id} className="picked-row">
-              <span><i style={{ background: color(l.account.id) }} />{l.account.name}</span>
+              <span><i style={{ background: color(l.account.id) }} />{accountLabel(l.account)}</span>
               <span>{money(l.values[selected], currency)}</span>
             </div>
           ))}
@@ -95,15 +95,17 @@ export function StackedChart({ dates, layers: allLayers, allAccountIds, invested
           </div>
         </div>
       )}
-      <div className="legend">
-        {layers.map((l) => (
-          <span key={l.account.id}>
-            <i style={{ background: color(l.account.id) }} />
-            {l.account.name}
-          </span>
-        ))}
-        <span><i className="dash" />Invested</span>
-      </div>
+      {selected === null && (
+        <div className="legend">
+          {layers.map((l) => (
+            <span key={l.account.id}>
+              <i style={{ background: color(l.account.id) }} />
+              {accountLabel(l.account)}
+            </span>
+          ))}
+          <span><i className="dash" />Invested</span>
+        </div>
+      )}
     </>
   );
 }

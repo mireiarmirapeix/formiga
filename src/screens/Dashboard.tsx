@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { breakdown, current, layers, series } from "../calc";
 import { StackedChart } from "../components/StackedChart";
-import { money, monthsAgo } from "../format";
+import { accountLabel, money, monthsAgo } from "../format";
 import type { Data, Filter } from "../types";
 
 const PERIODS = [
@@ -63,7 +63,7 @@ export function Dashboard({ data }: { data: Data }) {
           onChange={(e) => setFilter({ bank, accountId: e.target.value || undefined })}
         >
           <option value="">All accounts / funds</option>
-          {accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+          {accounts.map((a) => <option key={a.id} value={a.id}>{accountLabel(a)}</option>)}
         </select>
         <select className="wide" value={months} onChange={(e) => setMonths(Number(e.target.value))}>
           {PERIODS.map((p) => <option key={p.months} value={p.months}>{p.label}</option>)}
