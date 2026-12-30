@@ -1,0 +1,39 @@
+export interface Account {
+  id: string;
+  bank: string;
+  name: string;
+  currency: string;
+  /** Fraction of the account that counts as mine (1, or 0.5 for joint). */
+  share: number;
+}
+
+export interface Entry {
+  id: string;
+  accountId: string;
+  /** ISO date, YYYY-MM-DD. */
+  date: string;
+  /** Total money put in so far, in the account currency. */
+  invested: number;
+  /** Money available now, in the account currency. */
+  value: number;
+}
+
+export interface Data {
+  version: 1;
+  baseCurrency: string;
+  /** Base-currency value of one unit of each currency. */
+  rates: Record<string, number>;
+  accounts: Account[];
+  entries: Entry[];
+}
+
+export interface Filter {
+  bank?: string;
+  accountId?: string;
+}
+
+export interface Point {
+  date: string;
+  invested: number;
+  value: number;
+}
