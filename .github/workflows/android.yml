@@ -25,9 +25,17 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run android:sync
-      - run: ./gradlew assembleDebug
+      - name: Build signed APK
         working-directory: android
-      - run: mv android/app/build/outputs/apk/debug/app-debug.apk formiga.apk
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/formiga.jks"
+          export KEYSTORE_FILE="$RUNNER_TEMP/formiga.jks"
+          export VERSION_NAME="${GITHUB_REF_NAME#v}"
+          ./gradlew assembleRelease
+      - run: mv android/app/build/outputs/apk/release/app-release.apk formiga.apk
       - uses: actions/upload-artifact@v4
         with:
           name: formiga-apk

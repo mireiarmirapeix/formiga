@@ -32,9 +32,8 @@ export function LogEntry({ data, update }: Props) {
   const [confirmGainZero, setConfirmGainZero] = useState(false);
 
   const account = data.accounts.find((a) => a.id === accountId);
-  const history = data.entries
-    .filter((e) => e.accountId === accountId)
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const [visible, setVisible] = useState(30);
+  const history = [...data.entries].sort((a, b) => b.date.localeCompare(a.date));
 
   if (!data.accounts.length) return <p className="pad">Add an account first.</p>;
 
@@ -101,13 +100,21 @@ export function LogEntry({ data, update }: Props) {
       </button>
 
       <h3>History</h3>
-      {history.map((e) => (
-        <div key={e.id} className="row item">
-          <span>{e.date}</span>
-          <span>{money(e.value, account!.currency)} / {money(e.invested, account!.currency)}</span>
-          <button onClick={() => update({ ...data, entries: data.entries.filter((x) => x.id !== e.id) })}>✕</button>
-        </div>
-      ))}
+      {history.slice(0, visible).map((e) => {
+        const a = data.accounts.find((x) => x.id === e.accountId);
+        return (
+          <div key={e.id} className="entry">
+            <div>
+              <div className="title">{e.date} · {a ? `${a.bank} · ${a.name}` : "Deleted account"}</div>
+              <div className="muted">
+                Value {money(e.value, a?.currency ?? data.baseCurrency)} · Invested {money(e.invested, a?.currency ?? data.baseCurrency)}
+              </div>
+            </div>
+            <button onClick={() => update({ ...data, entries: data.entries.filter((x) => x.id !== e.id) })}>✕</button>
+          </div>
+        );
+      })}
+      {history.length > visible && <button onClick={() => setVisible(visible + 30)}>Show more</button>}
     </section>
   );
 }

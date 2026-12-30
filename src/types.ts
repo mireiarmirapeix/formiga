@@ -35,6 +35,8 @@ export interface Data {
 export interface Filter {
   bank?: string;
   accountId?: string;
+  /** Only report dates on or after this ISO date; earlier entries still count towards carried-forward values. */
+  from?: string;
 }
 
 export interface Point {

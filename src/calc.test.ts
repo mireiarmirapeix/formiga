@@ -66,3 +66,13 @@ describe("rateAt", () => {
     expect(series(d).map((p) => p.value)).toEqual([20, 45]);
   });
 });
+
+describe("from filter", () => {
+  it("limits reported dates but keeps earlier entries in the values", () => {
+    expect(series(data, { from: "2026-02-01" })).toEqual([{ date: "2026-02-01", invested: 200, value: 230 }]);
+    expect(layers(data, { from: "2026-02-01" }).dates).toEqual(["2026-02-01"]);
+  });
+  it("current ignores it", () => {
+    expect(current(data, { from: "2030-01-01" }).value).toBe(230);
+  });
+});

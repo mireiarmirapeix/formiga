@@ -51,15 +51,16 @@ function snapshot(data: Data, account: Account, entries: Entry[], date: string) 
   return { invested: (latest?.invested ?? 0) * factor, value: (latest?.value ?? 0) * factor };
 }
 
-function entryDates(byAccount: Map<string, Entry[]>): string[] {
-  return [...new Set([...byAccount.values()].flat().map((e) => e.date))].sort();
+function entryDates(byAccount: Map<string, Entry[]>, from?: string): string[] {
+  const dates = [...new Set([...byAccount.values()].flat().map((e) => e.date))].sort();
+  return from ? dates.filter((d) => d >= from) : dates;
 }
 
 /** Totals in base currency, one point per entry date, using each account's latest entry up to that date. */
 export function series(data: Data, filter: Filter = {}): Point[] {
   const accounts = filterAccounts(data, filter);
   const byAccount = sortedEntries(data, accounts);
-  return entryDates(byAccount).map((date) => {
+  return entryDates(byAccount, filter.from).map((date) => {
     let invested = 0;
     let value = 0;
     for (const a of accounts) {
@@ -75,7 +76,7 @@ export function series(data: Data, filter: Filter = {}): Point[] {
 export function layers(data: Data, filter: Filter = {}): { dates: string[]; layers: Layer[] } {
   const accounts = filterAccounts(data, filter);
   const byAccount = sortedEntries(data, accounts);
-  const dates = entryDates(byAccount);
+  const dates = entryDates(byAccount, filter.from);
   return {
     dates,
     layers: accounts.map((account) => ({
@@ -87,7 +88,7 @@ export function layers(data: Data, filter: Filter = {}): { dates: string[]; laye
 
 /** Latest point of the series, or zeros when there is no data. */
 export function current(data: Data, filter: Filter = {}): Point {
-  return series(data, filter).at(-1) ?? { date: "", invested: 0, value: 0 };
+  return series(data, { ...filter, from: undefined }).at(-1) ?? { date: "", invested: 0, value: 0 };
 }
 
 export const gain = (p: Point) => p.value - p.invested;
