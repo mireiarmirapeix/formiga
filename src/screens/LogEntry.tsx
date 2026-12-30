@@ -33,6 +33,9 @@ export function LogEntry({ data, update }: Props) {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const account = data.accounts.find((a) => a.id === accountId);
+  const banks = [...new Set(data.accounts.map((a) => a.bank))].sort();
+  const bank = account?.bank ?? banks[0];
+  const bankAccounts = data.accounts.filter((a) => a.bank === bank);
   const [visible, setVisible] = useState(30);
   const history = [...data.entries].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -92,9 +95,14 @@ export function LogEntry({ data, update }: Props) {
 
   return (
     <section>
-      <select value={accountId} onChange={(e) => selectAccount(e.target.value)}>
-        {data.accounts.map((a) => <option key={a.id} value={a.id}>{a.bank} · {a.name} ({a.currency})</option>)}
-      </select>
+      <div className="filters">
+        <select value={bank} onChange={(e) => selectAccount(data.accounts.find((a) => a.bank === e.target.value)!.id)}>
+          {banks.map((b) => <option key={b}>{b}</option>)}
+        </select>
+        <select value={accountId} onChange={(e) => selectAccount(e.target.value)}>
+          {bankAccounts.map((a) => <option key={a.id} value={a.id}>{a.name} ({a.currency})</option>)}
+        </select>
+      </div>
       <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
       <div className="tabs">
         {FIELDS.map((f) => (
