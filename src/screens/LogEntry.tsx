@@ -32,7 +32,7 @@ export function LogEntry({ data, update }: Props) {
   const resolved = edited.length === 2 ? resolveEntry(Object.fromEntries(edited.map((f) => [f, num(f)]))) : undefined;
   const shown = (f: Field) =>
     f === derived && resolved ? String(Math.round((f === "gain" ? resolved.value - resolved.invested : resolved[f]) * 100) / 100) : text[f];
-  const onlyValue = edited.length === 1 && edited[0] === "value";
+  const single = edited.length === 1 && edited[0] !== "gain" ? edited[0] : undefined;
 
   const change = (f: Field, v: string) => {
     setConfirmGainZero(false);
@@ -54,9 +54,9 @@ export function LogEntry({ data, update }: Props) {
 
   const submit = () => {
     if (resolved) return add(resolved.invested, resolved.value);
-    if (onlyValue) {
+    if (single) {
       if (!confirmGainZero) return setConfirmGainZero(true);
-      add(num("value"), num("value"));
+      add(num(single), num(single));
     }
   };
 
@@ -82,9 +82,9 @@ export function LogEntry({ data, update }: Props) {
       </div>
       <p className="muted">Fill in any two; the third is calculated. Amounts in {account?.currency}.</p>
       {confirmGainZero && (
-        <p className="warn">Only current value entered: gain will be assumed 0 (invested = current value). Press Save again to confirm.</p>
+        <p className="warn">Only {single === "value" ? "current value" : "invested"} entered: gain will be assumed 0 (invested = current value). Press Save again to confirm.</p>
       )}
-      <button className="primary" disabled={!resolved && !onlyValue} onClick={submit}>
+      <button className="primary" disabled={!resolved && !single} onClick={submit}>
         {confirmGainZero ? "Confirm and save" : "Save entry"}
       </button>
 
