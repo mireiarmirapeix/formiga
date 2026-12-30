@@ -12,12 +12,23 @@ interface Props {
   update: (d: Data) => void;
 }
 
+const EMPTY: Record<Field, string> = { invested: "", value: "", gain: "" };
+
 export function LogEntry({ data, update }: Props) {
-  const [accountId, setAccountId] = useState(data.accounts[0]?.id ?? "");
+  /** Blank form; for funds, invested starts as the latest logged amount. */
+  const fresh = (id: string, invested?: number) => {
+    const isFund = data.accounts.find((a) => a.id === id)?.kind === "fund";
+    const last = invested ?? data.entries.filter((e) => e.accountId === id).sort((a, b) => b.date.localeCompare(a.date))[0]?.invested;
+    return isFund && last !== undefined
+      ? { text: { ...EMPTY, invested: String(last) }, edited: ["invested"] as Field[], prefilled: true }
+      : { text: EMPTY, edited: [] as Field[], prefilled: false };
+  };
+
+  const firstId = data.accounts[0]?.id ?? "";
+  const [accountId, setAccountId] = useState(firstId);
   const [date, setDate] = useState(today());
-  const [text, setText] = useState<Record<Field, string>>({ invested: "", value: "", gain: "" });
-  // The two most recently edited fields are the inputs; the remaining one is derived.
-  const [edited, setEdited] = useState<Field[]>([]);
+  const [form, setForm] = useState(() => fresh(firstId));
+  const { text, edited, prefilled } = form;
   const [confirmGainZero, setConfirmGainZero] = useState(false);
 
   const account = data.accounts.find((a) => a.id === accountId);
@@ -32,24 +43,24 @@ export function LogEntry({ data, update }: Props) {
   const resolved = edited.length === 2 ? resolveEntry(Object.fromEntries(edited.map((f) => [f, num(f)]))) : undefined;
   const shown = (f: Field) =>
     f === derived && resolved ? String(Math.round((f === "gain" ? resolved.value - resolved.invested : resolved[f]) * 100) / 100) : text[f];
-  const single = edited.length === 1 && edited[0] !== "gain" ? edited[0] : undefined;
+  const single = edited.length === 1 && edited[0] !== "gain" && !prefilled ? edited[0] : undefined;
 
   const change = (f: Field, v: string) => {
     setConfirmGainZero(false);
-    setText({ ...text, [f]: v });
-    if (v === "") return setEdited(edited.filter((x) => x !== f));
-    setEdited([...edited.filter((x) => x !== f), f].slice(-2));
+    const next = v === "" ? edited.filter((x) => x !== f) : [...edited.filter((x) => x !== f), f].slice(-2);
+    setForm({ text: { ...text, [f]: v }, edited: next, prefilled: prefilled && f !== "invested" && next.includes("invested") });
   };
 
-  const reset = () => {
-    setText({ invested: "", value: "", gain: "" });
-    setEdited([]);
+  const selectAccount = (id: string) => {
+    setAccountId(id);
     setConfirmGainZero(false);
+    setForm(fresh(id));
   };
 
   const add = (invested: number, value: number) => {
     update({ ...data, entries: [...data.entries, { id: uid(), accountId, date, invested, value }] });
-    reset();
+    setConfirmGainZero(false);
+    setForm(fresh(accountId, invested));
   };
 
   const submit = () => {
@@ -62,7 +73,7 @@ export function LogEntry({ data, update }: Props) {
 
   return (
     <section>
-      <select value={accountId} onChange={(e) => setAccountId(e.target.value)}>
+      <select value={accountId} onChange={(e) => selectAccount(e.target.value)}>
         {data.accounts.map((a) => <option key={a.id} value={a.id}>{a.bank} · {a.name} ({a.currency})</option>)}
       </select>
       <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
@@ -75,6 +86,7 @@ export function LogEntry({ data, update }: Props) {
               inputMode="decimal"
               className={f === derived ? "derived" : ""}
               value={shown(f)}
+              onFocus={() => f === "invested" && prefilled && change("invested", "")}
               onChange={(e) => change(f, e.target.value)}
             />
           </label>
