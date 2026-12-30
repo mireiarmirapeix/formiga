@@ -8,3 +8,4 @@ android/local.properties
 data/
 scripts/import_savings.py
 .vitest/
+scripts/make_demo_data.py

@@ -1,0 +1,1174 @@
+{
+  "version": 1,
+  "baseCurrency": "EUR",
+  "rates": {
+    "EUR": 1,
+    "GBP": 1.1667
+  },
+  "rateHistory": {
+    "GBP": {
+      "2025-01-31": 1.1767,
+      "2025-02-28": 1.1774,
+      "2025-03-31": 1.1654,
+      "2025-04-30": 1.1612,
+      "2025-05-31": 1.1497,
+      "2025-06-30": 1.16,
+      "2025-07-31": 1.1691,
+      "2025-08-31": 1.177,
+      "2025-09-30": 1.1724,
+      "2025-10-31": 1.1618,
+      "2025-11-30": 1.1709,
+      "2025-12-31": 1.1816,
+      "2026-01-31": 1.1716,
+      "2026-02-28": 1.1713,
+      "2026-03-31": 1.161,
+      "2026-04-30": 1.1672,
+      "2026-05-31": 1.1736,
+      "2026-06-30": 1.1647,
+      "2026-07-31": 1.1641,
+      "2026-08-31": 1.1653,
+      "2026-09-30": 1.1597,
+      "2026-10-31": 1.1686,
+      "2026-11-30": 1.1667
+    }
+  },
+  "accounts": [
+    {
+      "id": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "bank": "Demo Bank",
+      "kind": "account",
+      "name": "Current account",
+      "currency": "EUR",
+      "share": 1
+    },
+    {
+      "id": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "bank": "Demo Bank",
+      "kind": "account",
+      "name": "Joint account",
+      "currency": "EUR",
+      "share": 0.5
+    },
+    {
+      "id": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "bank": "Northwind Broker",
+      "kind": "fund",
+      "name": "Global Index Fund",
+      "currency": "EUR",
+      "share": 1
+    },
+    {
+      "id": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "bank": "Northwind Broker",
+      "kind": "fund",
+      "name": "Emerging Markets Fund",
+      "currency": "EUR",
+      "share": 1
+    },
+    {
+      "id": "46776f68-86ba-5fce-983e-bc34ba0561bc",
+      "bank": "Northwind Broker",
+      "kind": "fund",
+      "name": "Old Balanced Fund",
+      "currency": "EUR",
+      "share": 1
+    },
+    {
+      "id": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "bank": "Northwind Broker",
+      "kind": "shares",
+      "name": "Tech Shares",
+      "currency": "EUR",
+      "share": 1
+    },
+    {
+      "id": "79fca8ed-48fb-521d-8ba9-30f37ea4ce35",
+      "bank": "Globex Savings",
+      "kind": "deposit",
+      "name": "12-month Deposit",
+      "currency": "EUR",
+      "share": 1
+    },
+    {
+      "id": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "bank": "Pound Bank",
+      "kind": "account",
+      "name": "GBP Savings",
+      "currency": "GBP",
+      "share": 1
+    }
+  ],
+  "entries": [
+    {
+      "id": "81a234f6-b929-5e82-a8b4-606a61ed63c2",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-01-31",
+      "invested": 2000.0,
+      "value": 2067.89
+    },
+    {
+      "id": "f2f94bd9-63f6-51f0-a8a7-ebde694ec761",
+      "accountId": "46776f68-86ba-5fce-983e-bc34ba0561bc",
+      "date": "2025-01-31",
+      "invested": 3000.0,
+      "value": 3025.42
+    },
+    {
+      "id": "c5bf7a44-bc96-5d43-b2e0-4666be1d65b0",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-01-31",
+      "invested": 4271.03,
+      "value": 4271.03
+    },
+    {
+      "id": "389ee290-b3b5-5556-8eaa-9263ebfc7acf",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-01-31",
+      "invested": 3000,
+      "value": 3346.26
+    },
+    {
+      "id": "73f77315-4ee8-5cf9-8ff6-251cdac47b17",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-01-31",
+      "invested": 200.0,
+      "value": 200.6
+    },
+    {
+      "id": "345321fd-ff15-517e-a8b0-40c1268f22db",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-01-31",
+      "invested": 5000.0,
+      "value": 5132.49
+    },
+    {
+      "id": "b16b06a1-b2f9-575a-a37e-f88f1214cdd5",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-01-31",
+      "invested": 3595.2,
+      "value": 3595.2
+    },
+    {
+      "id": "0c92502f-ad13-5cc4-9abf-3312d58bd9e7",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-02-28",
+      "invested": 2100.0,
+      "value": 2229.09
+    },
+    {
+      "id": "ea70f267-4825-5624-b98a-7b78c4ea22fa",
+      "accountId": "46776f68-86ba-5fce-983e-bc34ba0561bc",
+      "date": "2025-02-28",
+      "invested": 3000.0,
+      "value": 2973.33
+    },
+    {
+      "id": "51cb3f4a-7418-5985-a4d3-9f41fff5473b",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-02-28",
+      "invested": 4923.96,
+      "value": 4923.96
+    },
+    {
+      "id": "60fa3e2f-ce72-5d47-8449-94584e15f34d",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-02-28",
+      "invested": 3000,
+      "value": 3306.98
+    },
+    {
+      "id": "70f12953-ea4c-54c6-abd8-cc29080c2137",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-02-28",
+      "invested": 400.0,
+      "value": 401.8
+    },
+    {
+      "id": "b717afd7-a68e-5ed5-8cac-adf91a1adca5",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-02-28",
+      "invested": 5300.0,
+      "value": 5548.5
+    },
+    {
+      "id": "b6fda4f3-3775-5017-b492-eff71a97df9f",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-02-28",
+      "invested": 3130.21,
+      "value": 3130.21
+    },
+    {
+      "id": "e9dda0a5-f07b-5a95-a590-fdbd32e6b339",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-03-31",
+      "invested": 2200.0,
+      "value": 2557.01
+    },
+    {
+      "id": "d2b185b8-66f7-5d58-a361-d779a141d686",
+      "accountId": "46776f68-86ba-5fce-983e-bc34ba0561bc",
+      "date": "2025-03-31",
+      "invested": 3000.0,
+      "value": 3035.97
+    },
+    {
+      "id": "725c4930-41e6-5c24-be81-6a93ad3ca2c6",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-03-31",
+      "invested": 4894.22,
+      "value": 4894.22
+    },
+    {
+      "id": "c9c84128-198e-5aed-a35b-041d4c838aa0",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-03-31",
+      "invested": 3000,
+      "value": 3623.19
+    },
+    {
+      "id": "a87725b2-af73-5930-aaa8-b2bd1afb6178",
+      "accountId": "79fca8ed-48fb-521d-8ba9-30f37ea4ce35",
+      "date": "2025-03-31",
+      "invested": 5000,
+      "value": 5012.5
+    },
+    {
+      "id": "00f9cbb2-c3fa-508c-b258-548409527ea0",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-03-31",
+      "invested": 600.0,
+      "value": 603.61
+    },
+    {
+      "id": "d8d6e91b-2d4b-56ef-ac39-37ca1f34d12e",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-03-31",
+      "invested": 5600.0,
+      "value": 5779.43
+    },
+    {
+      "id": "e835f385-447d-5df9-9ad0-36b1e391dfc5",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-03-31",
+      "invested": 3015.25,
+      "value": 3015.25
+    },
+    {
+      "id": "0fb4f998-752d-5680-bc19-acfebb75b741",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-04-30",
+      "invested": 2300.0,
+      "value": 2736.18
+    },
+    {
+      "id": "58867674-f7a5-5d47-9b36-2c4109f9019c",
+      "accountId": "46776f68-86ba-5fce-983e-bc34ba0561bc",
+      "date": "2025-04-30",
+      "invested": 3000.0,
+      "value": 3068.21
+    },
+    {
+      "id": "935927d2-b4cf-59d4-959a-b672c97d3c64",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-04-30",
+      "invested": 4596.24,
+      "value": 4596.24
+    },
+    {
+      "id": "30142104-c0ca-50fa-ae63-604825fcd036",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-04-30",
+      "invested": 3000,
+      "value": 3675.12
+    },
+    {
+      "id": "b31f83b3-fc2b-5efd-80de-c768a03651f0",
+      "accountId": "79fca8ed-48fb-521d-8ba9-30f37ea4ce35",
+      "date": "2025-04-30",
+      "invested": 5000,
+      "value": 5025.0
+    },
+    {
+      "id": "c3d70323-2f92-5e49-a2cd-a4fd604bba46",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-04-30",
+      "invested": 800.0,
+      "value": 806.02
+    },
+    {
+      "id": "95c572ce-e984-5940-adfc-bba3ebd9e5ba",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-04-30",
+      "invested": 5900.0,
+      "value": 5991.15
+    },
+    {
+      "id": "a45e7509-84de-53ec-a9ed-808d0751fb6a",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-04-30",
+      "invested": 2827.75,
+      "value": 2827.75
+    },
+    {
+      "id": "b499de6b-d36e-5e9d-bb3b-5dd3a7544c33",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-05-31",
+      "invested": 2400.0,
+      "value": 2781.23
+    },
+    {
+      "id": "7d3412d5-b7c6-5a27-9b72-324d92e954e7",
+      "accountId": "46776f68-86ba-5fce-983e-bc34ba0561bc",
+      "date": "2025-05-31",
+      "invested": 3000.0,
+      "value": 3152.71
+    },
+    {
+      "id": "d825ab42-6a45-51bd-9d76-f0589b2c3a91",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-05-31",
+      "invested": 4302.62,
+      "value": 4302.62
+    },
+    {
+      "id": "dc677100-7b0e-5c86-9088-ebe0db8203dd",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-05-31",
+      "invested": 3000,
+      "value": 3600.16
+    },
+    {
+      "id": "d4dcda61-a2f2-5b9c-9785-848a30e2b8d4",
+      "accountId": "79fca8ed-48fb-521d-8ba9-30f37ea4ce35",
+      "date": "2025-05-31",
+      "invested": 5000,
+      "value": 5037.5
+    },
+    {
+      "id": "d3cd2b0c-6e49-5b4d-aed9-0b22f5df84a5",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-05-31",
+      "invested": 1000.0,
+      "value": 1009.04
+    },
+    {
+      "id": "e3f79a89-62c2-5dbb-aeb0-c87268bef6f8",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-05-31",
+      "invested": 6200.0,
+      "value": 6246.49
+    },
+    {
+      "id": "47451e63-2873-5554-aeb5-e4c7f9b8ec2e",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-05-31",
+      "invested": 3358.81,
+      "value": 3358.81
+    },
+    {
+      "id": "72f4a2d3-af31-57d4-952f-958e4f5c8d53",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-06-30",
+      "invested": 2500.0,
+      "value": 2830.89
+    },
+    {
+      "id": "a8ffab71-5c7a-5948-8fe3-4e2c3da43d97",
+      "accountId": "46776f68-86ba-5fce-983e-bc34ba0561bc",
+      "date": "2025-06-30",
+      "invested": 3000.0,
+      "value": 3160.28
+    },
+    {
+      "id": "b1a38207-c601-5dbe-8818-fb6b9f0ec6e2",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-06-30",
+      "invested": 4834.87,
+      "value": 4834.87
+    },
+    {
+      "id": "7bb67dfe-9c15-5030-a400-8cb47bc5e888",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-06-30",
+      "invested": 3000,
+      "value": 3405.52
+    },
+    {
+      "id": "eac1630f-4818-5565-8091-b8afbb27ef18",
+      "accountId": "79fca8ed-48fb-521d-8ba9-30f37ea4ce35",
+      "date": "2025-06-30",
+      "invested": 5000,
+      "value": 5050.0
+    },
+    {
+      "id": "e305ace2-4e23-5780-8272-3992a8449506",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-06-30",
+      "invested": 1200.0,
+      "value": 1212.66
+    },
+    {
+      "id": "fc108abe-4980-5cae-96a2-4372e982a4d8",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-06-30",
+      "invested": 6500.0,
+      "value": 6690.38
+    },
+    {
+      "id": "6d8a8c2b-7564-5b68-82c3-13951ecaa18f",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-06-30",
+      "invested": 3806.19,
+      "value": 3806.19
+    },
+    {
+      "id": "4200e457-d0b6-505c-807f-4e0ef4506054",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-07-31",
+      "invested": 2600.0,
+      "value": 2848.05
+    },
+    {
+      "id": "94024d2a-5d0c-5762-93b4-34131d98fd9f",
+      "accountId": "46776f68-86ba-5fce-983e-bc34ba0561bc",
+      "date": "2025-07-31",
+      "invested": 0,
+      "value": 0
+    },
+    {
+      "id": "4490b25c-c00f-5257-b7af-0b932d43a457",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-07-31",
+      "invested": 5098.97,
+      "value": 5098.97
+    },
+    {
+      "id": "6e24b13e-74b5-5538-805d-539c22ba8854",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-07-31",
+      "invested": 3000,
+      "value": 3404.48
+    },
+    {
+      "id": "b076f3ef-70bd-5aed-9268-a3aceadc7fe4",
+      "accountId": "79fca8ed-48fb-521d-8ba9-30f37ea4ce35",
+      "date": "2025-07-31",
+      "invested": 5000,
+      "value": 5062.5
+    },
+    {
+      "id": "546decfa-aaa8-56a7-a1da-37ca9495fd2b",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-07-31",
+      "invested": 1400.0,
+      "value": 1416.9
+    },
+    {
+      "id": "51e5aec4-586b-5abf-b39e-f8fd81900f9f",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-07-31",
+      "invested": 6800.0,
+      "value": 6986.86
+    },
+    {
+      "id": "79fbd870-ee79-523f-a415-b9c4e0f10436",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-07-31",
+      "invested": 4555.24,
+      "value": 4555.24
+    },
+    {
+      "id": "deeaf205-8d63-5670-b9e8-db72f7e56fe3",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-08-31",
+      "invested": 2700.0,
+      "value": 3075.09
+    },
+    {
+      "id": "c29c5ddb-7a12-5f0f-85f1-84d61aad52bf",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-08-31",
+      "invested": 5586.81,
+      "value": 5586.81
+    },
+    {
+      "id": "4a199ede-0fc6-58e7-91c2-24d4f08d5d89",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-08-31",
+      "invested": 3000,
+      "value": 3698.22
+    },
+    {
+      "id": "a5b2bcb6-e1e1-58e8-adc5-dae1f46057ca",
+      "accountId": "79fca8ed-48fb-521d-8ba9-30f37ea4ce35",
+      "date": "2025-08-31",
+      "invested": 5000,
+      "value": 5075.0
+    },
+    {
+      "id": "a1d9f2a3-2879-59a5-bb5f-fc0af2fc2b16",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-08-31",
+      "invested": 1600.0,
+      "value": 1621.75
+    },
+    {
+      "id": "d58429b3-9bc4-52db-963d-d7e453fc196f",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-08-31",
+      "invested": 7100.0,
+      "value": 7848.48
+    },
+    {
+      "id": "5e5d642d-a4b6-5dd1-b586-0c569c9e3c2a",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-08-31",
+      "invested": 4176.95,
+      "value": 4176.95
+    },
+    {
+      "id": "bd522ab7-71da-5834-9b76-94bc6c331c60",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-09-30",
+      "invested": 2800.0,
+      "value": 3118.97
+    },
+    {
+      "id": "483e15ef-81c7-5fbe-bc09-7594ad59d431",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-09-30",
+      "invested": 5989.51,
+      "value": 5989.51
+    },
+    {
+      "id": "cdb288f2-d4eb-5bb1-af68-92d3926d2365",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-09-30",
+      "invested": 3000,
+      "value": 3893.86
+    },
+    {
+      "id": "591babc1-5f59-5bbd-90f8-712ae2040d49",
+      "accountId": "79fca8ed-48fb-521d-8ba9-30f37ea4ce35",
+      "date": "2025-09-30",
+      "invested": 5000,
+      "value": 5087.5
+    },
+    {
+      "id": "cf377e9a-0525-524d-9e10-56519ef292ee",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-09-30",
+      "invested": 1800.0,
+      "value": 1827.22
+    },
+    {
+      "id": "9663c534-9886-5ff2-9e5a-658f74a42d47",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-09-30",
+      "invested": 7400.0,
+      "value": 8005.24
+    },
+    {
+      "id": "f95c2b9d-9a20-5592-a4cc-6e38fc512ef9",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-09-30",
+      "invested": 4267.64,
+      "value": 4267.64
+    },
+    {
+      "id": "92060bf9-ad3b-5003-98d2-40fa623017ab",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-10-31",
+      "invested": 2900.0,
+      "value": 3226.02
+    },
+    {
+      "id": "7c7c916d-9e0b-5169-9aa9-b62b2ce9f887",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-10-31",
+      "invested": 6179.36,
+      "value": 6179.36
+    },
+    {
+      "id": "f67218e2-a25b-5edd-a6a9-2ee34f3221d6",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-10-31",
+      "invested": 3000,
+      "value": 4072.55
+    },
+    {
+      "id": "44146f51-b435-5fc4-935b-09146806b2cb",
+      "accountId": "79fca8ed-48fb-521d-8ba9-30f37ea4ce35",
+      "date": "2025-10-31",
+      "invested": 0,
+      "value": 0
+    },
+    {
+      "id": "d1927ae6-abc0-5a08-87f4-6f21c1c5f600",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-10-31",
+      "invested": 2000.0,
+      "value": 2033.3
+    },
+    {
+      "id": "e4629dac-417b-5993-a202-738a10a3e671",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-10-31",
+      "invested": 7700.0,
+      "value": 8089.58
+    },
+    {
+      "id": "4fa9391d-3ae9-512f-a618-ed4b3cf9d4e4",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-10-31",
+      "invested": 3809.36,
+      "value": 3809.36
+    },
+    {
+      "id": "cdef6e13-8b69-5ea2-b4a7-cf02f23aee99",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-11-30",
+      "invested": 3000.0,
+      "value": 3442.34
+    },
+    {
+      "id": "1df04aa7-6d58-50aa-9e61-800d276811aa",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-11-30",
+      "invested": 6849.79,
+      "value": 6849.79
+    },
+    {
+      "id": "9fe775e1-5d30-584a-8c3d-ed4a2847c91f",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-11-30",
+      "invested": 3000,
+      "value": 3572.96
+    },
+    {
+      "id": "84e4ddf1-9a61-5c42-962c-7e553e41d258",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-11-30",
+      "invested": 2200.0,
+      "value": 2240.0
+    },
+    {
+      "id": "43c59b1a-88df-58aa-a8a8-b51eee9d9ed1",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-11-30",
+      "invested": 8000.0,
+      "value": 8641.73
+    },
+    {
+      "id": "eedf8eff-7402-504c-9783-3cb3878e47f8",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-11-30",
+      "invested": 3615.45,
+      "value": 3615.45
+    },
+    {
+      "id": "4a37e02a-f4c4-58fd-9396-9a649ab5f137",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2025-12-31",
+      "invested": 3100.0,
+      "value": 3457.54
+    },
+    {
+      "id": "80d8b3e8-b1fc-5268-b88d-e30aa43b84e5",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2025-12-31",
+      "invested": 6866.18,
+      "value": 6866.18
+    },
+    {
+      "id": "cbaa1ce1-c702-56b8-a0f7-178d83902ce9",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2025-12-31",
+      "invested": 3000,
+      "value": 3741.25
+    },
+    {
+      "id": "e0e4952d-94c2-5605-88dc-f8c72709e3fd",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2025-12-31",
+      "invested": 2400.0,
+      "value": 2447.32
+    },
+    {
+      "id": "cdf9725a-d033-5441-b672-c3654fff34eb",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2025-12-31",
+      "invested": 8300.0,
+      "value": 9385.73
+    },
+    {
+      "id": "99e04d66-cb38-5665-a9e7-6ecbb99fd192",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2025-12-31",
+      "invested": 3822.95,
+      "value": 3822.95
+    },
+    {
+      "id": "1eeadcb0-af61-57be-b24d-24ea93f3181f",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-01-31",
+      "invested": 3200.0,
+      "value": 3533.54
+    },
+    {
+      "id": "bd10a6b4-e127-5da4-93fd-4824c61c22fe",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-01-31",
+      "invested": 7073.42,
+      "value": 7073.42
+    },
+    {
+      "id": "8e3b98f7-9131-553f-ae90-604bfe9d3a24",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-01-31",
+      "invested": 3000,
+      "value": 3885.56
+    },
+    {
+      "id": "abd9263c-3fcd-5853-8670-73e05936aca3",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-01-31",
+      "invested": 2600.0,
+      "value": 2655.26
+    },
+    {
+      "id": "06d9b1bb-87d9-523f-9de8-8993bdb8e436",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-01-31",
+      "invested": 8600.0,
+      "value": 9900.47
+    },
+    {
+      "id": "215277c3-2867-53d5-a20e-cf642dd8206e",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-01-31",
+      "invested": 3360.1,
+      "value": 3360.1
+    },
+    {
+      "id": "2378da32-8671-5da0-80d3-091ad18c5d55",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-02-28",
+      "invested": 3300.0,
+      "value": 3384.09
+    },
+    {
+      "id": "7f09aaf2-0d75-5ba7-9ab9-1bda73ff138c",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-02-28",
+      "invested": 7585.77,
+      "value": 7585.77
+    },
+    {
+      "id": "d41def0b-e22d-59f5-be74-c695b4d47055",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-02-28",
+      "invested": 3000,
+      "value": 3799.12
+    },
+    {
+      "id": "dea8fea2-dcf0-5745-89a1-3d254021edc3",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-02-28",
+      "invested": 2800.0,
+      "value": 2863.83
+    },
+    {
+      "id": "3ad9951e-2b24-5f97-81d2-026860bcbfce",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-02-28",
+      "invested": 8900.0,
+      "value": 10527.65
+    },
+    {
+      "id": "c0e7cb56-25f7-5bdb-bdaa-b4326fb2b8bd",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-02-28",
+      "invested": 3138.47,
+      "value": 3138.47
+    },
+    {
+      "id": "a8f55dda-9e91-5663-9421-fcfd984196bc",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-03-31",
+      "invested": 3400.0,
+      "value": 3350.66
+    },
+    {
+      "id": "2d079c65-33f9-5e51-8b7e-a3ecdb683d01",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-03-31",
+      "invested": 7866.14,
+      "value": 7866.14
+    },
+    {
+      "id": "07b71064-63c4-594a-950f-fbbb10f0f389",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-03-31",
+      "invested": 3000,
+      "value": 3698.42
+    },
+    {
+      "id": "e5181e10-3f81-56f4-951e-a0630a1b4065",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-03-31",
+      "invested": 3000.0,
+      "value": 3073.02
+    },
+    {
+      "id": "ddb109ec-6c83-5749-abe1-068de4ad5930",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-03-31",
+      "invested": 9200.0,
+      "value": 11366.76
+    },
+    {
+      "id": "c4cc2c4c-870b-562c-b097-8d45b0ef1f29",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-03-31",
+      "invested": 3548.31,
+      "value": 3548.31
+    },
+    {
+      "id": "519215e5-5a8f-548f-a2c1-1760a6c8d9cd",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-04-30",
+      "invested": 3500.0,
+      "value": 3389.55
+    },
+    {
+      "id": "6fb21b55-c6ff-5e78-9a9f-c0e945e3838a",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-04-30",
+      "invested": 8414.02,
+      "value": 8414.02
+    },
+    {
+      "id": "873fbd40-d42b-5998-a37d-be0a43cf0684",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-04-30",
+      "invested": 3000,
+      "value": 3727.54
+    },
+    {
+      "id": "0404400c-b581-559b-afb9-016eca26f305",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-04-30",
+      "invested": 3200.0,
+      "value": 3282.84
+    },
+    {
+      "id": "e742e89a-36fd-53e2-96ce-b69aed4350c0",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-04-30",
+      "invested": 9500.0,
+      "value": 11715.52
+    },
+    {
+      "id": "08253fc5-9e5c-521c-af23-f4f516db6ea6",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-04-30",
+      "invested": 3811.23,
+      "value": 3811.23
+    },
+    {
+      "id": "ae20d42b-82ed-5c06-9359-db3a287ece9c",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-05-31",
+      "invested": 3600.0,
+      "value": 3565.03
+    },
+    {
+      "id": "8006aaf0-e3f7-54c7-97c5-0bcee4966af1",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-05-31",
+      "invested": 8649.11,
+      "value": 8649.11
+    },
+    {
+      "id": "cf54b90f-47d2-5710-9014-392cbdc04617",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-05-31",
+      "invested": 3000,
+      "value": 4110.98
+    },
+    {
+      "id": "ad79a3fb-cdd3-5ba0-8acf-d4cdf5d6cd1d",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-05-31",
+      "invested": 3400.0,
+      "value": 3493.29
+    },
+    {
+      "id": "f71c9a0a-72f4-583f-84fd-c76e2640fc63",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-05-31",
+      "invested": 9800.0,
+      "value": 11586.7
+    },
+    {
+      "id": "7699ee95-597a-5f2c-8695-f564220c0577",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-05-31",
+      "invested": 3619.85,
+      "value": 3619.85
+    },
+    {
+      "id": "c806a375-1639-5072-ad59-0750024ccd2e",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-06-30",
+      "invested": 3700.0,
+      "value": 3858.32
+    },
+    {
+      "id": "d699ef2d-11b4-5d6b-b984-304391647c6a",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-06-30",
+      "invested": 9024.13,
+      "value": 9024.13
+    },
+    {
+      "id": "c4fd935e-af82-508d-bf67-8357376707b8",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-06-30",
+      "invested": 3000,
+      "value": 3905.31
+    },
+    {
+      "id": "00c6ff43-df8b-5076-be15-1ca02d20aaaf",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-06-30",
+      "invested": 3600.0,
+      "value": 3704.37
+    },
+    {
+      "id": "ce28d092-b70a-5ccb-befc-44ebba2d8479",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-06-30",
+      "invested": 10100.0,
+      "value": 11780.17
+    },
+    {
+      "id": "c7241b31-53b2-51fd-aa07-aa55616455c8",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-06-30",
+      "invested": 3944.82,
+      "value": 3944.82
+    },
+    {
+      "id": "0317a5c1-55ff-5048-85af-2d8eae07b9ad",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-07-31",
+      "invested": 3800.0,
+      "value": 3975.19
+    },
+    {
+      "id": "d6eabe46-bcb8-581b-90f6-96b7e4e3b6d5",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-07-31",
+      "invested": 8674.54,
+      "value": 8674.54
+    },
+    {
+      "id": "568e6cd2-b019-55fc-b162-fcc702311028",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-07-31",
+      "invested": 3000,
+      "value": 3844.66
+    },
+    {
+      "id": "52548f4d-bb35-5d76-9626-2c3288a628f5",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-07-31",
+      "invested": 3800.0,
+      "value": 3916.08
+    },
+    {
+      "id": "14aa8634-337e-56d4-81f9-f02288649ba3",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-07-31",
+      "invested": 10400.0,
+      "value": 12510.06
+    },
+    {
+      "id": "d7f3ec39-53d6-5a15-9c48-7d091c8e565e",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-07-31",
+      "invested": 4578.02,
+      "value": 4578.02
+    },
+    {
+      "id": "5ff98b53-f00d-5386-9bd2-1368a004c26a",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-08-31",
+      "invested": 3900.0,
+      "value": 4138.17
+    },
+    {
+      "id": "f0561dc7-8347-52fb-b772-55ca7d92ae28",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-08-31",
+      "invested": 8525.23,
+      "value": 8525.23
+    },
+    {
+      "id": "b70fb69a-c177-545d-9429-1c89b5fbdbae",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-08-31",
+      "invested": 3000,
+      "value": 4163.38
+    },
+    {
+      "id": "5ec4913e-b425-5fb3-9870-291c10b70e73",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-08-31",
+      "invested": 4000.0,
+      "value": 4128.43
+    },
+    {
+      "id": "095ab51d-db32-5105-bd36-3424f771d5e4",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-08-31",
+      "invested": 10700.0,
+      "value": 12344.92
+    },
+    {
+      "id": "96984a27-87e8-5cfc-9068-031daa0e276e",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-08-31",
+      "invested": 4087.12,
+      "value": 4087.12
+    },
+    {
+      "id": "f9287d09-4d6c-52df-ae5f-3dc61882e4bd",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-09-30",
+      "invested": 4000.0,
+      "value": 4287.83
+    },
+    {
+      "id": "707dc682-7db3-5251-9533-2c7cd79c260e",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-09-30",
+      "invested": 8443.56,
+      "value": 8443.56
+    },
+    {
+      "id": "6462de12-15b9-5923-a76b-243225096172",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-09-30",
+      "invested": 3000,
+      "value": 4094.52
+    },
+    {
+      "id": "73e6a267-3c73-5a5e-a8ae-ef663eff3df4",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-09-30",
+      "invested": 4200.0,
+      "value": 4341.41
+    },
+    {
+      "id": "7a5a6088-4735-58a1-b3bb-9f3d0a123bcb",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-09-30",
+      "invested": 11000.0,
+      "value": 12746.16
+    },
+    {
+      "id": "daf48e09-da00-5fca-967f-c539caad748e",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-09-30",
+      "invested": 4715.27,
+      "value": 4715.27
+    },
+    {
+      "id": "d3d8939f-cba3-58e7-9343-20522658e98e",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-10-31",
+      "invested": 4100.0,
+      "value": 4600.16
+    },
+    {
+      "id": "40d215bb-2e6b-5d9e-b0bd-86c2ad4db57b",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-10-31",
+      "invested": 8131.33,
+      "value": 8131.33
+    },
+    {
+      "id": "eb7889f1-e3bc-5517-ba0f-b1c9f1cc34c7",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-10-31",
+      "invested": 3000,
+      "value": 4045.25
+    },
+    {
+      "id": "334849da-8c12-51eb-9fa5-1a61b510884b",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-10-31",
+      "invested": 4400.0,
+      "value": 4555.04
+    },
+    {
+      "id": "20ce35cd-2798-5e96-ab4b-ae79d52629b9",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-10-31",
+      "invested": 11300.0,
+      "value": 13236.6
+    },
+    {
+      "id": "06d91f79-5d3d-52e4-b045-36039986d114",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-10-31",
+      "invested": 5192.66,
+      "value": 5192.66
+    },
+    {
+      "id": "0c8cab8a-6aeb-5df3-8236-612c518baf09",
+      "accountId": "2e6d1217-8d03-5cb0-b70b-a6cf2f2d4a6f",
+      "date": "2026-11-30",
+      "invested": 4200.0,
+      "value": 4891.62
+    },
+    {
+      "id": "5b427647-e453-538c-aa7f-49ee4db7627f",
+      "accountId": "4c51fcef-ca30-504a-acee-cf1d4b163a6c",
+      "date": "2026-11-30",
+      "invested": 7987.4,
+      "value": 7987.4
+    },
+    {
+      "id": "b0504699-2c7a-57f2-92c7-6346bdeb102e",
+      "accountId": "670fd6e5-9bea-5c7d-a4d6-0618eb30b0db",
+      "date": "2026-11-30",
+      "invested": 3000,
+      "value": 4099.37
+    },
+    {
+      "id": "d887a5bc-fe30-54d6-8867-d63840fd78b4",
+      "accountId": "8d8f8bdf-dfb4-5a95-a3fe-e51ea7b4d319",
+      "date": "2026-11-30",
+      "invested": 4600.0,
+      "value": 4769.3
+    },
+    {
+      "id": "ca23db17-3fb6-5936-8c31-52f534bce447",
+      "accountId": "ca3aa099-5d73-54a3-8229-b40a414455d2",
+      "date": "2026-11-30",
+      "invested": 11600.0,
+      "value": 13503.19
+    },
+    {
+      "id": "88303897-326a-59b6-beeb-1136e5aa1c87",
+      "accountId": "e86a883c-7365-543e-b755-c7ee0bf3c73e",
+      "date": "2026-11-30",
+      "invested": 5169.01,
+      "value": 5169.01
+    }
+  ]
+}

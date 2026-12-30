@@ -16,6 +16,8 @@ Current feature: **savings tracker**. An expenses tab is planned.
 
 The file format is documented in [docs/data-format.md](docs/data-format.md), including how to convert an existing spreadsheet.
 
+To try the app without your own data, link `demo/formiga-demo.json` (fictional accounts) from Settings → Data file → Use existing file.
+
 All data lives in one JSON file (`formiga.json`). In Settings, link a file via Android's file picker.
 Choose a location inside a Google Drive or Dropbox folder so their app syncs it. A copy is also cached in the app.
 Changes write to the file immediately; the file is read once on app start. Avoid editing on two devices at once: last write wins.
