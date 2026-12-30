@@ -15,12 +15,18 @@ const PERIODS = [
 export function Dashboard({ data }: { data: Data }) {
   const [filter, setFilter] = useState<Filter>({});
   const [months, setMonths] = useState(12);
-  const banks = [...new Set(data.accounts.map((a) => a.bank))].sort();
-  const accounts = data.accounts.filter((a) => !filter.bank || a.bank === filter.bank);
-  const now = current(data, filter);
+  const from = months ? monthsAgo(months) : undefined;
+  // Only banks and accounts that hold money at some point in the selected period are offered.
+  const active = layers(data, { from }).layers.filter((l) => l.values.some((v) => v !== 0)).map((l) => l.account);
+  const banks = [...new Set(active.map((a) => a.bank))].sort();
+  const bank = banks.includes(filter.bank ?? "") ? filter.bank : undefined;
+  const accounts = active.filter((a) => !bank || a.bank === bank);
+  const accountId = accounts.some((a) => a.id === filter.accountId) ? filter.accountId : undefined;
+  const effective: Filter = { bank, accountId };
+  const now = current(data, effective);
   const g = gain(now);
   const cur = data.baseCurrency;
-  const range = { ...filter, from: months ? monthsAgo(months) : undefined };
+  const range = { ...effective, from };
   const stacked = layers(data, range);
   const periodGain = gainSince(data, range);
   const signed = (n: number) => `${n >= 0 ? "+" : ""}${money(n, cur)}`;
@@ -30,13 +36,13 @@ export function Dashboard({ data }: { data: Data }) {
   return (
     <section>
       <div className="filters">
-        <select value={filter.bank ?? ""} onChange={(e) => setFilter({ bank: e.target.value || undefined })}>
+        <select value={bank ?? ""} onChange={(e) => setFilter({ bank: e.target.value || undefined })}>
           <option value="">All banks</option>
           {banks.map((b) => <option key={b}>{b}</option>)}
         </select>
         <select
-          value={filter.accountId ?? ""}
-          onChange={(e) => setFilter({ ...filter, accountId: e.target.value || undefined })}
+          value={accountId ?? ""}
+          onChange={(e) => setFilter({ bank, accountId: e.target.value || undefined })}
         >
           <option value="">All accounts / funds</option>
           {accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}

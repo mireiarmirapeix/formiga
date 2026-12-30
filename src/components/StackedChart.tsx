@@ -22,10 +22,11 @@ interface Props {
 }
 
 /** Stacked area chart of each account's value with total invested as a dashed line; tap or drag to inspect a date. */
-export function StackedChart({ dates, layers, allAccountIds, invested, currency }: Props) {
+export function StackedChart({ dates, layers: allLayers, allAccountIds, invested, currency }: Props) {
   const [picked, setPicked] = useState<number | null>(null);
   if (dates.length < 2) return <p className="muted">Log at least two dates to see progress.</p>;
 
+  const layers = allLayers.filter((l) => l.values.some((v) => v !== 0));
   const n = dates.length;
   const cumulative: number[][] = [];
   layers.forEach((layer, i) => {
@@ -82,7 +83,7 @@ export function StackedChart({ dates, layers, allAccountIds, invested, currency 
       ) : (
         <div className="picked">
           <strong>{dates[selected]}</strong>
-          {layers.map((l) => (
+          {layers.filter((l) => l.values[selected] !== 0).map((l) => (
             <div key={l.account.id} className="picked-row">
               <span><i style={{ background: color(l.account.id) }} />{l.account.name}</span>
               <span>{money(l.values[selected], currency)}</span>
@@ -94,17 +95,15 @@ export function StackedChart({ dates, layers, allAccountIds, invested, currency 
           </div>
         </div>
       )}
-      {selected === null && (
-        <div className="legend">
-          {layers.map((l) => (
-            <span key={l.account.id}>
-              <i style={{ background: color(l.account.id) }} />
-              {l.account.name}
-            </span>
-          ))}
-          <span><i className="dash" />Invested</span>
-        </div>
-      )}
+      <div className="legend">
+        {layers.map((l) => (
+          <span key={l.account.id}>
+            <i style={{ background: color(l.account.id) }} />
+            {l.account.name}
+          </span>
+        ))}
+        <span><i className="dash" />Invested</span>
+      </div>
     </>
   );
 }
