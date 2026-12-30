@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { uid } from "../format";
+import { KIND_LABELS, uid } from "../format";
 import type { AccountKind, Data } from "../types";
 
 interface Props {
@@ -39,11 +39,10 @@ export function Accounts({ data, update }: Props) {
       <input placeholder="Bank" value={bank} onChange={(e) => setBank(e.target.value)} list="banks" />
       <datalist id="banks">{[...new Set(data.accounts.map((a) => a.bank))].map((b) => <option key={b} value={b} />)}</datalist>
       <select value={kind} onChange={(e) => setKind(e.target.value as AccountKind)}>
-        <option value="account">Account</option>
-        <option value="fund">Fund</option>
+        {Object.entries(KIND_LABELS).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
       </select>
       <input
-        placeholder={kind === "fund" ? "Fund name (e.g. MSCI 100)" : "Account name"}
+        placeholder={`${KIND_LABELS[kind]} name${kind === "fund" ? " (e.g. MSCI 100)" : ""}`}
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
@@ -54,7 +53,7 @@ export function Accounts({ data, update }: Props) {
       <h3>Accounts</h3>
       {data.accounts.map((a) => (
         <div key={a.id} className="row item">
-          <span>{a.bank} · {a.kind === "fund" ? "Fund" : "Account"} · {a.name}</span>
+          <span>{a.bank} · {KIND_LABELS[a.kind]} · {a.name}</span>
           <span className="muted">{a.currency}{a.share < 1 && " · joint"}</span>
           <button onClick={() => remove(a.id)}>✕</button>
         </div>

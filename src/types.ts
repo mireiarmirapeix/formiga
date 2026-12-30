@@ -1,4 +1,4 @@
-export type AccountKind = "account" | "fund";
+export type AccountKind = "account" | "fund" | "deposit" | "shares";
 
 export interface Account {
   id: string;
@@ -26,6 +26,8 @@ export interface Data {
   baseCurrency: string;
   /** Base-currency value of one unit of each currency. */
   rates: Record<string, number>;
+  /** Optional month-end rates per currency, as currency -> ISO date -> rate. Dates after the last one use `rates`. */
+  rateHistory?: Record<string, Record<string, number>>;
   accounts: Account[];
   entries: Entry[];
 }

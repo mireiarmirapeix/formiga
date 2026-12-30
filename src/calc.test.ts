@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { current, emptyData, layers, resolveEntry, series } from "./calc";
+import { current, emptyData, layers, rateAt, resolveEntry, series } from "./calc";
 import type { Data } from "./types";
 
 const data: Data = {
@@ -46,5 +46,23 @@ describe("layers", () => {
     const result = layers(data);
     expect(result.dates).toEqual(["2026-01-01", "2026-02-01"]);
     expect(result.layers.map((l) => l.values)).toEqual([[100, 180], [50, 50]]);
+  });
+});
+
+describe("rateAt", () => {
+  const withHistory: Data = { ...data, rates: { EUR: 1, USD: 0.9 }, rateHistory: { USD: { "2026-01-31": 0.4, "2026-03-31": 0.6 } } };
+  it("uses the latest rate on or before the date, the first before any, and the current rate after the last", () => {
+    expect(rateAt(withHistory, "USD", "2026-02-15")).toBe(0.4);
+    expect(rateAt(withHistory, "USD", "2025-12-01")).toBe(0.4);
+    expect(rateAt(withHistory, "USD", "2026-03-31")).toBe(0.6);
+    expect(rateAt(withHistory, "USD", "2026-04-30")).toBe(0.9);
+    expect(rateAt(withHistory, "EUR", "2026-02-15")).toBe(1);
+  });
+  it("converts each date at its own rate", () => {
+    const d: Data = { ...withHistory, accounts: [data.accounts[1]], entries: [
+      { id: "1", accountId: "b", date: "2026-02-01", invested: 100, value: 100 },
+      { id: "2", accountId: "b", date: "2026-04-01", invested: 100, value: 100 },
+    ] };
+    expect(series(d).map((p) => p.value)).toEqual([20, 45]);
   });
 });

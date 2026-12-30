@@ -30,6 +30,13 @@ export function filterAccounts(data: Data, filter: Filter) {
   );
 }
 
+/** Base-currency value of one unit of `currency` on `date`. */
+export function rateAt(data: Data, currency: string, date: string): number {
+  const history = Object.entries(data.rateHistory?.[currency] ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  if (!history.length || date > history.at(-1)![0]) return data.rates[currency] ?? 1;
+  return (history.filter(([d]) => d <= date).at(-1) ?? history[0])[1];
+}
+
 function sortedEntries(data: Data, accounts: Account[]): Map<string, Entry[]> {
   const byAccount = new Map<string, Entry[]>(accounts.map((a) => [a.id, []]));
   for (const e of data.entries) byAccount.get(e.accountId)?.push(e);
@@ -40,7 +47,7 @@ function sortedEntries(data: Data, accounts: Account[]): Map<string, Entry[]> {
 /** Account's invested/value in base currency (after share) from its latest entry up to `date`. */
 function snapshot(data: Data, account: Account, entries: Entry[], date: string) {
   const latest = entries.filter((e) => e.date <= date).at(-1);
-  const factor = account.share * (data.rates[account.currency] ?? 1);
+  const factor = account.share * rateAt(data, account.currency, date);
   return { invested: (latest?.invested ?? 0) * factor, value: (latest?.value ?? 0) * factor };
 }
 
