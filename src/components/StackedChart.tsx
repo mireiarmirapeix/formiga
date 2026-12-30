@@ -3,7 +3,7 @@ import type { Layer, Point } from "../types";
 const W = 320;
 const H = 180;
 const PAD = 8;
-export const COLORS = ["#2f6f4e", "#3b82c4", "#e0a030", "#c2483d", "#8e5bb5", "#2aa6a0", "#b0b04a", "#d36fa0"];
+export const COLORS = ["#c8402f", "#7cc242", "#b98a62", "#e0a030", "#3b8fb0", "#8e5bb5", "#2aa6a0", "#d36fa0"];
 
 interface Props {
   dates: string[];

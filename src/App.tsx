@@ -35,6 +35,10 @@ export function App() {
   return (
     <div className="app">
       {error && <p className="error">{error}</p>}
+      <header className="header">
+        <img src="logo.png" alt="" />
+        Formiga
+      </header>
       <main>
         {tab === "Overview" && <Dashboard data={data} />}
         {tab === "Log" && <LogEntry data={data} update={update} />}

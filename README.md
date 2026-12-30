@@ -36,3 +36,8 @@ and the GitHub Action attaches the APK to a release. Needs Node 22+ and JDK 21.
 
 File access is implemented in `android/app/src/main/java/app/formiga/FileSyncPlugin.java`
 (Storage Access Framework, so it works with any provider including Drive and Dropbox).
+
+## Logo
+
+`assets/ant-original.png` is the source. `python3 scripts/make_assets.py` (needs Pillow) rebuilds the transparent logo,
+the web icon and the Android launcher/splash images.
