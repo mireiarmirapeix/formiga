@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { current, emptyData, layers, rateAt, resolveEntry, series } from "./calc";
+import { current, emptyData, gainSince, layers, rateAt, resolveEntry, series } from "./calc";
 import type { Data } from "./types";
 
 const data: Data = {
@@ -74,5 +74,18 @@ describe("from filter", () => {
   });
   it("current ignores it", () => {
     expect(current(data, { from: "2030-01-01" }).value).toBe(230);
+  });
+});
+
+describe("gainSince", () => {
+  it("is the total gain without a period", () => {
+    expect(gainSince(data)).toBe(30);
+  });
+  it("is the change in gain since the period start", () => {
+    expect(gainSince(data, { from: "2026-01-15" })).toBe(30);
+    expect(gainSince(data, { from: "2026-02-01" })).toBe(0);
+  });
+  it("counts the whole gain when data starts inside the period", () => {
+    expect(gainSince(data, { from: "2025-01-01" })).toBe(30);
   });
 });

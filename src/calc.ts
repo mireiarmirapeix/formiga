@@ -92,3 +92,12 @@ export function current(data: Data, filter: Filter = {}): Point {
 }
 
 export const gain = (p: Point) => p.value - p.invested;
+
+/** Change in gain between `filter.from` and the latest date; the whole gain when there is no `from`. */
+export function gainSince(data: Data, filter: Filter = {}): number {
+  const all = series(data, { ...filter, from: undefined });
+  const now = all.at(-1);
+  if (!now) return 0;
+  const before = filter.from ? all.filter((p) => p.date <= filter.from!).at(-1) : undefined;
+  return gain(now) - (before ? gain(before) : 0);
+}

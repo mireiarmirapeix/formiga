@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { resolveEntry } from "../calc";
 import { money, today, uid } from "../format";
-import type { Data } from "../types";
+import type { Data, Entry } from "../types";
 
 const FIELDS = ["invested", "value", "gain"] as const;
 type Field = (typeof FIELDS)[number];
@@ -30,6 +30,7 @@ export function LogEntry({ data, update }: Props) {
   const [form, setForm] = useState(() => fresh(firstId));
   const { text, edited, prefilled } = form;
   const [confirmGainZero, setConfirmGainZero] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const account = data.accounts.find((a) => a.id === accountId);
   const [visible, setVisible] = useState(30);
@@ -57,9 +58,28 @@ export function LogEntry({ data, update }: Props) {
   };
 
   const add = (invested: number, value: number) => {
-    update({ ...data, entries: [...data.entries, { id: uid(), accountId, date, invested, value }] });
+    const entries = editingId
+      ? data.entries.map((e) => (e.id === editingId ? { ...e, accountId, date, invested, value } : e))
+      : [...data.entries, { id: uid(), accountId, date, invested, value }];
+    update({ ...data, entries });
+    setEditingId(null);
     setConfirmGainZero(false);
     setForm(fresh(accountId, invested));
+  };
+
+  const startEdit = (e: Entry) => {
+    setEditingId(e.id);
+    setAccountId(e.accountId);
+    setDate(e.date);
+    setConfirmGainZero(false);
+    setForm({ text: { invested: String(e.invested), value: String(e.value), gain: "" }, edited: ["invested", "value"], prefilled: false });
+    document.querySelector("main")?.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setConfirmGainZero(false);
+    setForm(fresh(accountId));
   };
 
   const submit = () => {
@@ -96,21 +116,25 @@ export function LogEntry({ data, update }: Props) {
         <p className="warn">Only {single === "value" ? "current value" : "invested"} entered: gain will be assumed 0 (invested = current value). Press Save again to confirm.</p>
       )}
       <button className="primary" disabled={!resolved && !single} onClick={submit}>
-        {confirmGainZero ? "Confirm and save" : "Save entry"}
+        {confirmGainZero ? "Confirm and save" : editingId ? "Update entry" : "Save entry"}
       </button>
+      {editingId && <button onClick={cancelEdit}>Cancel edit</button>}
 
       <h3>History</h3>
-      {history.slice(0, visible).map((e) => {
+      {history.slice(0, visible).map((e, i, list) => {
         const a = data.accounts.find((x) => x.id === e.accountId);
+        const currency = a?.currency ?? data.baseCurrency;
         return (
-          <div key={e.id} className="entry">
-            <div>
-              <div className="title">{e.date} · {a ? `${a.bank} · ${a.name}` : "Deleted account"}</div>
-              <div className="muted">
-                Value {money(e.value, a?.currency ?? data.baseCurrency)} · Invested {money(e.invested, a?.currency ?? data.baseCurrency)}
+          <div key={e.id}>
+            {(i === 0 || list[i - 1].date !== e.date) && <h4 className="date-head">{e.date}</h4>}
+            <div className={`entry${e.id === editingId ? " editing" : ""}`}>
+              <div>
+                <div className="title">{a ? `${a.bank} · ${a.name}` : "Deleted account"}</div>
+                <div className="muted">Value {money(e.value, currency)} · Invested {money(e.invested, currency)}</div>
               </div>
+              <button onClick={() => startEdit(e)} aria-label="Edit">✎</button>
+              <button onClick={() => update({ ...data, entries: data.entries.filter((x) => x.id !== e.id) })} aria-label="Delete">✕</button>
             </div>
-            <button onClick={() => update({ ...data, entries: data.entries.filter((x) => x.id !== e.id) })}>✕</button>
           </div>
         );
       })}

@@ -12,7 +12,9 @@ button.primary { background: var(--accent); color: #fff; border: 0; }
 .row { display: flex; gap: 8px; align-items: center; }
 .row > * { flex: 1; }
 .item { background: #fff; padding: 8px 10px; border-radius: 8px; }
-.item button { flex: 0; padding: 4px 8px; }
+.item > * { flex: none; }
+.item > span:first-child { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item button, .entry button { flex: none; min-width: 2.5rem; padding: 6px 10px; }
 .card { background: #fff; border: 1px solid #efe4d3; border-radius: 12px; padding: 14px; }
 .big { font-size: 32px; font-weight: 700; }
 .pos { color: #4d8a24; } .neg { color: #c8402f; }
@@ -39,4 +41,13 @@ button.primary { background: var(--accent); color: #fff; border: 0; }
 .entry { background: #fff; padding: 8px 10px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
 .entry > div { flex: 1; min-width: 0; }
 .entry .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.entry button { padding: 4px 8px; }
+.chart { touch-action: pan-y; }
+.chart .grid { stroke: #efe4d3; stroke-width: 1; }
+.chart .marker { stroke: #3a2a22; stroke-width: 1; stroke-dasharray: 2 2; }
+.gain-row { display: flex; justify-content: space-between; margin-top: 2px; }
+.picked { font-size: 14px; margin-top: 6px; }
+.picked-row { display: flex; justify-content: space-between; padding: 2px 0; }
+.picked-row i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.picked-row.total { border-top: 1px solid #e6d9c6; margin-top: 4px; padding-top: 4px; font-weight: 600; }
+.date-head { margin: 12px 0 4px; font-size: 14px; color: var(--accent); }
+.entry.editing { outline: 2px solid var(--accent); }
