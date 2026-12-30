@@ -46,3 +46,7 @@ File access is implemented in `android/app/src/main/java/app/formiga/FileSyncPlu
 
 `assets/ant-original.png` is the source. `python3 scripts/make_assets.py` (needs Pillow) rebuilds the transparent logo,
 the web icon and the Android launcher/splash images.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
